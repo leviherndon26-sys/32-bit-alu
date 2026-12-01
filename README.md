@@ -55,7 +55,7 @@ To confirm my testbench checks the flags, I planted a copy-paste bug that gave S
 
 **After (fixed):** all 17 tests pass.
 
-![Waveform after fix](waveform_after.png)
+![Waveform after fix](waveform_gtkwave.png)
 
 ## Running It
 
