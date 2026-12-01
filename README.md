@@ -43,6 +43,20 @@ The testbench in `ALU_tb.v` runs 17 test cases through a `check` task that compa
 
 ![GTKWave waveform](waveform_gtkwave.png)
 
+## Bugs Found
+
+**Bug: Wrong overflow condition for SUB**
+
+To confirm my testbench checks the flags, I planted a copy-paste bug that gave SUB the ADD overflow rule `(a[31] == b[31])` instead of `(a[31] != b[31])`. Because subtraction flips the sign of `b`, signed overflow can only happen when `a` and `b` have different signs. Every SUB result stayed correct, so a result-only check would have passed this bug, but the flag checks failed test 6 (`3 - 10`, false overflow) and test 8 (`0x80000000 - 1`, missed overflow). Restoring `!=` fixed both, and all 17 tests pass.
+
+**Before (bug present):** tests 6 and 8 fail on the overflow flag.
+
+![Waveform before fix](waveform_before.png)
+
+**After (fixed):** all 17 tests pass.
+
+![Waveform after fix](waveform_after.png)
+
 ## Running It
 
 Requires [Icarus Verilog](https://steveicarus.github.io/iverilog/) and [GTKWave](https://gtkwave.sourceforge.net/).
